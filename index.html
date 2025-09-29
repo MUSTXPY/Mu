@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مولد البطاقات - مصطفى الضايج </title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a3a, #2c3e50);
+            color: var(--light);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #3498db, #e74c3c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .developers {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .developer {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .developer:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .main-content {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .card-preview {
+            flex: 1;
+            min-width: 300px;
+            background: linear-gradient(45deg, #3498db, #2c3e50);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            min-height: 220px;
+        }
+        
+        .card-preview::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+        }
+        
+        .card-chip {
+            width: 50px;
+            height: 40px;
+            background: linear-gradient(135deg, #ffd700, #ffa500);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-chip::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.3) 50%, transparent 60%);
+        }
+        
+        .card-number {
+            font-size: 1.8rem;
+            letter-spacing: 3px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card-details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .card-holder, .card-expiry {
+            font-size: 1rem;
+        }
+        
+        .card-type {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            opacity: 0.7;
+        }
+        
+        .controls {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+        }
+        
+        .results {
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .results h3 {
+            margin-bottom: 15px;
+            text-align: center;
+            color: var(--secondary);
+        }
+        
+        .result-card {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .copy-btn {
+            background: var(--secondary);
+            border: none;
+            border-radius: 5px;
+            color: white;
+            padding: 5px 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .copy-btn:hover {
+            background: var(--accent);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .developers {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .developer {
+                width: 80%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">مولد البطاقات الائتمانية</div>
+            <p>أداة متقدمة لتوليد بطاقات ائتمان افتراضية لأغراض التطوير والاختبار</p>
+            <div class="developers">
+                <div class="developer">المطور: مصطفى</div>
+                <div class="developer">المطور: ياسر</div>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="card-preview">
+                <div class="card-chip"></div>
+                <div class="card-number" id="preview-number">XXXX XXXX XXXX XXXX</div>
+                <div class="card-details">
+                    <div class="card-holder">حامل البطاقة</div>
+                    <div class="card-expiry">MM/YY</div>
+                </div>
+                <div class="card-type" id="card-type">VISA</div>
+            </div>
+            
+            <div class="controls">
+                <div class="form-group">
+                    <label for="bin">أول 6 أرقام (BIN):</label>
+                    <input type="text" id="bin" maxlength="6" placeholder="أدخل أول 6 أرقام">
+                </div>
+                
+                <div class="form-group">
+                    <label for="month">شهر الانتهاء:</label>
+                    <select id="month">
+                        <option value="random">عشوائي</option>
+                        <option value="01">01 - يناير</option>
+                        <option value="02">02 - فبراير</option>
+                        <option value="03">03 - مارس</option>
+                        <option value="04">04 - أبريل</option>
+                        <option value="05">05 - مايو</option>
+                        <option value="06">06 - يونيو</option>
+                        <option value="07">07 - يوليو</option>
+                        <option value="08">08 - أغسطس</option>
+                        <option value="09">09 - سبتمبر</option>
+                        <option value="10">10 - أكتوبر</option>
+                        <option value="11">11 - نوفمبر</option>
+                        <option value="12">12 - ديسمبر</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="year">سنة الانتهاء:</label>
+                    <select id="year">
+                        <option value="random">عشوائي</option>
+                        <option value="2023">2023</option>
+                        <option value="2024">2024</option>
+                        <option value="2025">2025</option>
+                        <option value="2026">2026</option>
+                        <option value="2027">2027</option>
+                        <option value="2028">2028</option>
+                        <option value="2029">2029</option>
+                        <option value="2030">2030</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="count">عدد البطاقات المراد توليدها (حتى 100):</label>
+                    <input type="number" id="count" min="1" max="100" value="1">
+                </div>
+                
+                <button class="btn" id="generate-btn">توليد البطاقات</button>
+            </div>
+        </div>
+        
+        <div class="results" id="results-container" style="display: none;">
+            <h3>البطاقات المُولدة</h3>
+            <div id="results-list"></div>
+        </div>
+        
+        <footer>
+            <p>هذا الموقع مخصص لأغراض التطوير والاختبار فقط. البطاقات المُولدة غير صالحة للاستخدام الفعلي.</p>
+            <p>تم التطوير بواسطة مصطفى و ياسر &copy; 2023</p>
+        </footer>
+    </div>
+    
+    <div class="notification" id="notification">تم النسخ إلى الحافظة!</div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const binInput = document.getElementById('bin');
+            const monthSelect = document.getElementById('month');
+            const yearSelect = document.getElementById('year');
+            const countInput = document.getElementById('count');
+            const generateBtn = document.getElementById('generate-btn');
+            const previewNumber = document.getElementById('preview-number');
+            const cardType = document.getElementById('card-type');
+            const resultsContainer = document.getElementById('results-container');
+            const resultsList = document.getElementById('results-list');
+            const notification = document.getElementById('notification');
+            
+            // تحديث معاينة البطاقة عند إدخال BIN
+            binInput.addEventListener('input', function() {
+                if (this.value.length === 6) {
+                    previewNumber.textContent = this.value + ' XXXX XXXX XXXX';
+                    
+                    // تحديد نوع البطاقة بناءً على الرقم الأول
+                    const firstDigit = this.value.charAt(0);
+                    if (firstDigit === '4') {
+                        cardType.textContent = 'VISA';
+                    } else if (firstDigit === '5') {
+                        cardType.textContent = 'MasterCard';
+                    } else if (firstDigit === '3') {
+                        cardType.textContent = 'American Express';
+                    } else if (firstDigit === '6') {
+                        cardType.textContent = 'Discover';
+                    } else {
+                        cardType.textContent = 'بطاقة ائتمان';
+                    }
+                } else if (this.value.length === 0) {
+                    previewNumber.textContent = 'XXXX XXXX XXXX XXXX';
+                    cardType.textContent = 'VISA';
+                }
+            });
+            
+            // توليد البطاقات
+            generateBtn.addEventListener('click', function() {
+                const bin = binInput.value;
+                const month = monthSelect.value;
+                const year = yearSelect.value;
+                const count = parseInt(countInput.value);
+                
+                if (bin.length !== 6 || isNaN(parseInt(bin))) {
+                    showNotification('يرجى إدخال أول 6 أرقام صحيحة', 'error');
+                    return;
+                }
+                
+                if (count < 1 || count > 100) {
+                    showNotification('يرجى إدخال عدد بين 1 و 100', 'error');
+                    return;
+                }
+                
+                resultsList.innerHTML = '';
+                
+                for (let i = 0; i < count; i++) {
+                    const card = generateCreditCard(bin, month, year);
+                    const cardElement = document.createElement('div');
+                    cardElement.className = 'result-card';
+                    cardElement.innerHTML = `
+                        <span>${card.number}</span>
+                        <span>${card.expiry}</span>
+                        <button class="copy-btn" data-number="${card.number}">نسخ</button>
+                    `;
+                    resultsList.appendChild(cardElement);
+                }
+                
+                resultsContainer.style.display = 'block';
+                
+                // إضافة مستمعين لأزرار النسخ
+                document.querySelectorAll('.copy-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const cardNumber = this.getAttribute('data-number');
+                        copyToClipboard(cardNumber);
+                        showNotification('تم نسخ رقم البطاقة إلى الحافظة!');
+                    });
+                });
+            });
+            
+            // دالة توليد بطاقة ائتمان واحدة
+            function generateCreditCard(bin, month, year) {
+                // توليد الأرقام المتبقية (10 أرقام)
+                let cardNumber = bin;
+                for (let i = 0; i < 9; i++) {
+                    cardNumber += Math.floor(Math.random() * 10);
+                }
+                
+                // حساب رقم التحقق باستخدام خوارزمية لون
+                cardNumber += calculateLuhnCheckDigit(cardNumber);
+                
+                // تنسيق رقم البطاقة
+                const formattedNumber = cardNumber.replace(/(.{4})/g, '$1 ').trim();
+                
+                // توليد تاريخ الانتهاء
+                let expiryMonth = month;
+                let expiryYear = year;
+                
+                if (month === 'random') {
+                    expiryMonth = String(Math.floor(Math.random() * 12) + 1).padStart(2, '0');
+                }
+                
+                if (year === 'random') {
+                    const currentYear = new Date().getFullYear();
+                    expiryYear = String(currentYear + Math.floor(Math.random() * 5) + 1);
+                }
+                
+                const expiry = `${expiryMonth}/${expiryYear.slice(-2)}`;
+                
+                return {
+                    number: formattedNumber,
+                    expiry: expiry
+                };
+            }
+            
+            // خوارزمية لون لحساب رقم التحقق
+            function calculateLuhnCheckDigit(number) {
+                let sum = 0;
+                let isEven = false;
+                
+                for (let i = number.length - 1; i >= 0; i--) {
+                    let digit = parseInt(number.charAt(i));
+                    
+                    if (isEven) {
+                        digit *= 2;
+                        if (digit > 9) {
+                            digit -= 9;
+                        }
+                    }
+                    
+                    sum += digit;
+                    isEven = !isEven;
+                }
+                
+                return (10 - (sum % 10)) % 10;
+            }
+            
+            // نسخ النص إلى الحافظة
+            function copyToClipboard(text) {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+            }
+            
+            // عرض الإشعارات
+            function showNotification(message, type = 'success') {
+                notification.textContent = message;
+                notification.className = 'notification show';
+                
+                if (type === 'error') {
+                    notification.style.background = 'var(--accent)';
+                } else {
+                    notification.style.background = 'var(--success)';
+                }
+                
+                setTimeout(() => {
+                    notification.className = 'notification';
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
